@@ -105,3 +105,24 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
   .top .pill{min-height:44px;padding:0 12px;font-size:15px}
   .logo{min-width:52px}
 }
+
+/* Croix décorative (ne ferme rien) */
+.tilt,.row{position:relative}
+.tilt::after,.row::after{content:"";position:absolute;top:16px;right:16px;width:18px;height:18px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2l14 14M16 2L2 16' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.info{padding-right:28px}
+
+/* Contact penché dans l'autre sens */
+#contact .box.dark{transform:rotate(2deg);box-shadow:0 0 0 5px var(--ink);margin-inline:6px}
+#contact .box.dark::after{content:"";position:absolute;top:18px;right:18px;width:18px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2l14 14M16 2L2 16' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#contact .box.dark{position:relative}
+
+/* Téléphone : la vignette prend toute la hauteur, même marge en haut, en bas et à gauche */
+@media(max-width:560px){
+  .row{align-items:stretch}
+  .row .thumb{aspect-ratio:auto;height:auto;min-height:72px}
+  .info{align-self:center;padding-right:24px}
+  .tilt::after,.row::after{top:12px;right:12px;width:14px;height:14px}
+}
+#contact .box.dark>p{padding-right:30px}
