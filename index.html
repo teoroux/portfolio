@@ -4,76 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Téo Roux · Photo, vidéo, design</title>
-<meta name="description" content="Portfolio de Téo Roux, créateur d'image : vidéo, photographie et design graphique autour de Poitiers.">
+<meta name="description" content="Téo Roux, photographe, vidéaste et graphiste à Poitiers.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Téo Roux · Photo, vidéo, design">
-<meta property="og:description" content="Vidéo, photographie et design graphique : documentaires sportifs, domaine viticole, identités visuelles.">
+<meta property="og:description" content="Photographe, vidéaste et graphiste à Poitiers.">
 <meta property="og:image" content="https://i.ytimg.com/vi/1-j3IhDQ3hI/hqdefault.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;1,400;1,500&family=Noto+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav class="top">
-  <a class="mono" href="#top" aria-label="Accueil">TR</a>
-  <a class="name" href="#top">Téo Roux</a>
-  <ul>
-    <li><a href="#projets">Projets</a></li>
-    <li><a href="#apropos">À propos</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="pills">
+    <a class="pill logo" href="#top" aria-label="Accueil">TR</a>
+    <a class="pill" href="#projets">Projets</a>
+    <a class="pill" href="#apropos">À propos</a>
+  </div>
+  <a class="pill" href="#contact">Me contacter</a>
 </nav>
 
-<header class="hero" id="top">
-  <div class="board">
-    <p class="v1">Créateur</p>
-    <p class="h1a">d'image</p>
-    <a class="shot" id="feat" href="projet.html?p=stade-poitevin"></a>
-    <p class="who">Photographe<br>Vidéaste<br>Graphiste</p>
-    <h1 class="first">Téo</h1>
-    <p class="v2" aria-hidden="true">Roux</p>
-  </div>
-</header>
-
-<section class="row intro">
-  <p class="lead">Créateur d'image à caractère perpétuel. Documentaires sportifs, films pour un domaine viticole, clips et identités visuelles, entre Poitiers et le Haut-Poitou.</p>
-  <a class="more" href="#projets">Voir les projets <span aria-hidden="true">↘</span></a>
-</section>
-
-<section class="row stats" id="stats"></section>
-
-<section id="projets">
-  <div class="sec">
-    <h2><small>01.</small>Projets</h2>
-    <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section id="apropos">
-  <div class="sec"><h2><small>02.</small>À propos</h2></div>
-  <div class="row about">
-    <div class="txt">
-      <p>Passionné depuis toujours par la création, j'ai exploré le dessin, la musique et les jeux de société : autant de façons d'imaginer de nouveaux univers.</p>
-      <p>À 24 ans, j'ai découvert la photographie et la vidéo. Mes études en webmarketing m'ont conduit vers l'image pendant mon alternance au domaine viticole Ampelidæ.</p>
-      <p>Fort de cette expérience, j'ai créé ma micro-entreprise pour perfectionner mon travail en photo et vidéo, financer mon matériel et faire de cette passion un vrai métier.</p>
+<main id="top">
+  <header class="hero">
+    <div class="tilt">
+      <p class="tag">Poitiers</p>
+      <h1>Téo Roux</h1>
+      <p class="sub">Photographe, vidéaste et graphiste. Je crée des images pour les clubs, les marques et les artistes.</p>
+      <ul class="offer">
+        <li><i aria-hidden="true">▶</i><div><b>Vidéo</b><span>Documentaires, clips, reels</span></div></li>
+        <li><i aria-hidden="true">◉</i><div><b>Photo</b><span>Reportage, sport, événements</span></div></li>
+        <li><i aria-hidden="true">✦</i><div><b>Design</b><span>Logos, affiches, étiquettes</span></div></li>
+      </ul>
     </div>
-    <blockquote>L'art de capturer l'éphémère.</blockquote>
-  </div>
-  <ul class="row skills"><li>Tournage et montage</li><li>Documentaire</li><li>Reels</li><li>Reportage photo</li><li>Photo de sport</li><li>Logo et charte</li><li>Affiches et étiquettes</li><li>Réseaux sociaux</li></ul>
-</section>
+    <a class="pill big" href="#contact">Me contacter</a>
+  </header>
 
-<section class="contact" id="contact">
-  <div class="sec"><h2><small>03.</small>Contact</h2></div>
-  <div class="row ways">
-    <p class="ask">Un projet de vidéo, de photo ou d'identité visuelle ? Parlons-en.</p>
-    <div class="cell"><span>E-mail</span><a href="mailto:teoroux86@gmail.com">teoroux86@gmail.com</a><button type="button" id="copy">Copier l'adresse</button></div>
-    <div class="cell"><span>Téléphone</span><a href="tel:+33607021101">06 07 02 11 01</a></div>
-  </div>
-</section>
+  <section id="projets">
+    <h2>Projets</h2>
+    <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
+    <div class="list" id="list"></div>
+  </section>
 
-<footer><span>© <span class="y">2026</span> Téo Roux</span><a href="#top">Retour en haut ↑</a></footer>
+  <section id="apropos">
+    <h2>À propos</h2>
+    <div class="box">
+      <p>J'ai découvert la photo et la vidéo à 24 ans, pendant mon alternance en webmarketing au domaine viticole Ampelidæ.</p>
+      <p>Aujourd'hui, j'ai ma micro-entreprise et je travaille en photo, vidéo et design graphique.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="box dark">
+      <p>Un projet ? Écrivez-moi ou appelez-moi.</p>
+      <a class="line" href="mailto:teoroux86@gmail.com"><span>E-mail</span>teoroux86@gmail.com</a>
+      <a class="line" href="tel:+33607021101"><span>Téléphone</span>06 07 02 11 01</a>
+      <button type="button" class="pill light" id="copy">Copier l'e-mail</button>
+    </div>
+  </section>
+</main>
+
+<footer>© <span class="y">2026</span> Téo Roux</footer>
 
 <script src="data.js"></script>
 <script src="main.js"></script>
