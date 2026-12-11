@@ -14,14 +14,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#video">Aller au contenu</a>
 <nav>
   <div class="in">
     <a class="logo" href="#top">Téo Roux</a>
     <ul>
-      <li><a href="#video">Vidéo</a></li>
-      <li><a href="#photo">Photo</a></li>
-      <li><a href="#design">Design</a></li>
+      <li><a href="#projets">Projets</a></li>
       <li><a href="#apropos">À propos</a></li>
       <li><a class="cta" href="#contact">Contact</a></li>
     </ul>
@@ -34,33 +31,19 @@
       <p class="kicker">Photographe · vidéaste · graphiste</p>
       <h1>Téo Roux</h1>
       <p class="lead">Créateur d'image à caractère perpétuel. Documentaires sportifs, films pour un domaine viticole, clips et identités visuelles, entre Poitiers et le Haut-Poitou.</p>
-      <div class="acts"><a class="btn red" href="#video">Voir les projets</a><a class="btn line" href="#contact">Me contacter</a></div>
+      <div class="acts"><a class="btn red" href="#projets">Voir les projets</a><a class="btn line" href="#contact">Me contacter</a></div>
     </div>
-    <figure class="feat">
-      <div class="yt" data-id="1-j3IhDQ3hI" data-t="Ambitions d'un club centenaire"></div>
-      <figcaption>À la une : <b>« Ambitions d'un club centenaire »</b>, documentaire sur le Stade Poitevin</figcaption>
-    </figure>
+    <a class="feat" id="feat" href="projet.html?p=stade-poitevin"></a>
   </div>
 </header>
 
-<section class="band" id="video">
+<section class="band" id="projets">
   <div class="in">
-    <div class="head"><h2>Vidéo</h2><p>Éclairer chaque instant, chaque séquence.</p></div>
-    <div id="v"></div>
-  </div>
-</section>
-
-<section class="band alt" id="photo">
-  <div class="in">
-    <div class="head"><h2>Photographie</h2><p>L'art de capturer l'éphémère.</p></div>
-    <div class="cards" id="p"></div>
-  </div>
-</section>
-
-<section class="band" id="design">
-  <div class="in">
-    <div class="head"><h2>Design</h2><p>Chaque création, un univers de possibilités.</p></div>
-    <div class="cards" id="d"></div>
+    <div class="head">
+      <h2>Projets</h2>
+      <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -90,8 +73,9 @@
   </div>
 </section>
 
-<footer><div class="in"><span>© <span id="y">2026</span> Téo Roux</span><a href="#top">Retour en haut</a></div></footer>
+<footer><div class="in"><span>© <span class="y">2026</span> Téo Roux</span><a href="#top">Retour en haut</a></div></footer>
 
+<script src="data.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
