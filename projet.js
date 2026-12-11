@@ -4,7 +4,8 @@ const i = PROJETS.findIndex(p => p.id === id);
 const page = document.getElementById('page');
 
 if (i < 0) {
-  page.innerHTML = `<div class="in"><h1 class="ptitle">Projet introuvable</h1><p><a class="btn red" href="index.html#projets">Voir tous les projets</a></p></div>`;
+  page.innerHTML = `<div class="sec"><h1 class="ptitle">Projet introuvable</h1></div>
+    <div class="row"><a class="more" href="index.html#projets">Voir tous les projets <span aria-hidden="true">→</span></a></div>`;
 } else {
   const p = PROJETS[i];
   const prev = PROJETS[(i - 1 + PROJETS.length) % PROJETS.length];
@@ -19,21 +20,23 @@ if (i < 0) {
   const galerie = p.images.length
     ? `<div class="gal">${p.images.map(src => `<img src="${src}" alt="${p.titre}" loading="lazy">`).join('')}</div>` : '';
 
-  page.innerHTML = `<div class="in">
-    <a class="back" href="index.html#projets">← Tous les projets</a>
-    <header class="phead">
-      <p class="meta"><span>${p.cat}</span><span>${MOIS[+m - 1]} ${a}</span></p>
+  page.innerHTML = `
+    <div class="row crumbs"><a href="index.html#projets">← Tous les projets</a></div>
+    <header class="sec phead">
       <h1 class="ptitle">${p.titre}</h1>
-      <p class="client">${p.client}</p>
     </header>
+    <div class="row facts">
+      <div><span>Catégorie</span>${p.cat}</div>
+      <div><span>Date</span>${MOIS[+m - 1]} ${a}</div>
+      <div><span>Client</span>${p.client}</div>
+    </div>
     ${media}
-    <div class="ptext">${p.texte.map(t => `<p>${t}</p>`).join('')}</div>
+    <div class="row ptext"><div>${p.texte.map(t => `<p>${t}</p>`).join('')}</div></div>
     ${galerie}
-    <div class="pn">
+    <div class="row pn">
       <a href="projet.html?p=${prev.id}"><span>← Précédent</span>${prev.titre}</a>
       <a href="projet.html?p=${next.id}"><span>Suivant →</span>${next.titre}</a>
-    </div>
-  </div>`;
+    </div>`;
 
   // YouTube : miniature d'abord, lecteur chargé au clic
   page.querySelectorAll('.yt').forEach(el => {

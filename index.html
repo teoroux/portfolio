@@ -5,75 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Téo Roux · Photo, vidéo, design</title>
 <meta name="description" content="Portfolio de Téo Roux, créateur d'image : vidéo, photographie et design graphique autour de Poitiers.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Téo Roux · Photo, vidéo, design">
 <meta property="og:description" content="Vidéo, photographie et design graphique : documentaires sportifs, domaine viticole, identités visuelles.">
 <meta property="og:image" content="https://i.ytimg.com/vi/1-j3IhDQ3hI/hqdefault.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;1,400;1,500&family=Noto+Sans:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav>
-  <div class="in">
-    <a class="logo" href="#top">Téo Roux</a>
-    <ul>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#apropos">À propos</a></li>
-      <li><a class="cta" href="#contact">Contact</a></li>
-    </ul>
-  </div>
+<nav class="top">
+  <a class="mono" href="#top" aria-label="Accueil">TR</a>
+  <a class="name" href="#top">Téo Roux</a>
+  <ul>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<header class="band" id="top">
-  <div class="in hero">
-    <div class="txt">
-      <p class="kicker">Photographe · vidéaste · graphiste</p>
-      <h1>Téo Roux</h1>
-      <p class="lead">Créateur d'image à caractère perpétuel. Documentaires sportifs, films pour un domaine viticole, clips et identités visuelles, entre Poitiers et le Haut-Poitou.</p>
-      <div class="acts"><a class="btn red" href="#projets">Voir les projets</a><a class="btn line" href="#contact">Me contacter</a></div>
-    </div>
-    <a class="feat" id="feat" href="projet.html?p=stade-poitevin"></a>
+<header class="hero" id="top">
+  <div class="board">
+    <p class="v1">Créateur</p>
+    <p class="h1a">d'image</p>
+    <a class="shot" id="feat" href="projet.html?p=stade-poitevin"></a>
+    <p class="who">Photographe<br>Vidéaste<br>Graphiste</p>
+    <h1 class="first">Téo</h1>
+    <p class="v2" aria-hidden="true">Roux</p>
   </div>
 </header>
 
-<section class="band" id="projets">
-  <div class="in">
-    <div class="head">
-      <h2>Projets</h2>
-      <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
+<section class="row intro">
+  <p class="lead">Créateur d'image à caractère perpétuel. Documentaires sportifs, films pour un domaine viticole, clips et identités visuelles, entre Poitiers et le Haut-Poitou.</p>
+  <a class="more" href="#projets">Voir les projets <span aria-hidden="true">↘</span></a>
 </section>
 
-<section class="band about" id="apropos">
-  <div class="in cols">
-    <h2>À propos</h2>
-    <div>
+<section class="row stats" id="stats"></section>
+
+<section id="projets">
+  <div class="sec">
+    <h2><small>01.</small>Projets</h2>
+    <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="apropos">
+  <div class="sec"><h2><small>02.</small>À propos</h2></div>
+  <div class="row about">
+    <div class="txt">
       <p>Passionné depuis toujours par la création, j'ai exploré le dessin, la musique et les jeux de société : autant de façons d'imaginer de nouveaux univers.</p>
       <p>À 24 ans, j'ai découvert la photographie et la vidéo. Mes études en webmarketing m'ont conduit vers l'image pendant mon alternance au domaine viticole Ampelidæ.</p>
       <p>Fort de cette expérience, j'ai créé ma micro-entreprise pour perfectionner mon travail en photo et vidéo, financer mon matériel et faire de cette passion un vrai métier.</p>
-      <ul class="tags"><li>Tournage et montage</li><li>Documentaire</li><li>Reels et réseaux sociaux</li><li>Reportage photo</li><li>Photo de sport</li><li>Logo et charte graphique</li><li>Affiches et étiquettes</li></ul>
     </div>
+    <blockquote>L'art de capturer l'éphémère.</blockquote>
+  </div>
+  <ul class="row skills"><li>Tournage et montage</li><li>Documentaire</li><li>Reels</li><li>Reportage photo</li><li>Photo de sport</li><li>Logo et charte</li><li>Affiches et étiquettes</li><li>Réseaux sociaux</li></ul>
+</section>
+
+<section class="contact" id="contact">
+  <div class="sec"><h2><small>03.</small>Contact</h2></div>
+  <div class="row ways">
+    <p class="ask">Un projet de vidéo, de photo ou d'identité visuelle ? Parlons-en.</p>
+    <div class="cell"><span>E-mail</span><a href="mailto:teoroux86@gmail.com">teoroux86@gmail.com</a><button type="button" id="copy">Copier l'adresse</button></div>
+    <div class="cell"><span>Téléphone</span><a href="tel:+33607021101">06 07 02 11 01</a></div>
   </div>
 </section>
 
-<section class="band contact" id="contact">
-  <div class="in cols">
-    <div>
-      <h2>Un projet en tête ?</h2>
-      <p>Vidéo, photo ou identité visuelle : parlons-en.</p>
-    </div>
-    <div class="ways">
-      <a href="mailto:teoroux86@gmail.com"><span>E-mail</span>teoroux86@gmail.com</a>
-      <button type="button" id="copy" class="btn line">Copier l'adresse</button>
-      <a href="tel:+33607021101"><span>Téléphone</span>06 07 02 11 01</a>
-    </div>
-  </div>
-</section>
-
-<footer><div class="in"><span>© <span class="y">2026</span> Téo Roux</span><a href="#top">Retour en haut</a></div></footer>
+<footer><span>© <span class="y">2026</span> Téo Roux</span><a href="#top">Retour en haut ↑</a></footer>
 
 <script src="data.js"></script>
 <script src="main.js"></script>

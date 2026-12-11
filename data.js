@@ -8,7 +8,7 @@
 //  - texte  : paragraphes de la page du projet
 //  - videos : [["identifiant YouTube", "titre"], ...]
 //  - images : ["images/mon-projet-1.jpg", ...] (la 1re sert de miniature)
-//  - couleur, mot : visuel de remplacement tant qu'il n'y a pas d'image
+//  - mot    : mot affiché en attendant une image
 // ============================================================
 const PROJETS = [
   {
@@ -146,5 +146,5 @@ const visuel = (p, lazy = true) => {
   const src = miniature(p);
   return src
     ? `<img src="${src}" alt="" ${lazy ? 'loading="lazy"' : ''}>`
-    : `<span class="mot" style="background:${p.couleur}">${p.mot}</span>`;
+    : `<span class="mot">${p.mot}</span>`;
 };
