@@ -36,7 +36,6 @@ h2{font:500 22px var(--font);margin:0 0 16px 4px}
 .offer i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font-style:normal;font-size:14px}
 .offer b{display:block;font-weight:500}
 .offer span{display:block;color:var(--mut);font-size:14px}
-.pill.big{margin-top:28px;min-height:52px;padding:0 24px}
 .note{margin-top:14px;color:var(--mut);font-size:14px}
 
 /* Filtres */
@@ -160,3 +159,32 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
 /* Galerie : photos entières, sans recadrage */
 .gal{display:block;columns:2 260px;column-gap:8px;margin-top:8px}
 .gal img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;margin-bottom:8px;break-inside:avoid}
+
+/* Mode nuit : inversion noir/blanc, les photos et vidéos gardent leurs couleurs */
+html.nuit{background:#fff;filter:invert(1)}
+html.nuit img:not(.ui),html.nuit iframe{filter:invert(1)}
+.nuitbtn{min-width:50px;padding:0 14px;justify-content:center}
+.nuitbtn[aria-pressed="true"] svg{transform:scaleX(-1)}
+@media(max-width:560px){.top .nuitbtn{min-width:44px;padding:0 10px}}
+
+/* Séries par pays : défilement latéral */
+.pays{margin-top:40px}
+.pays-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.pays-h h2{margin:0;font-size:clamp(24px,5vw,32px);font-weight:700;letter-spacing:-.01em}
+.pays-h h2 span{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px}
+.fl{display:flex;gap:4px}
+.fl .pill{min-width:50px;justify-content:center;padding:0}
+.track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:8px;border-radius:16px}
+.track:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.track img{flex:none;height:min(60vh,440px);width:auto;scroll-snap-align:start;border-radius:16px;background:var(--soft)}
+@media(max-width:560px){
+  .track img{height:min(52vh,340px)}
+  .fl .pill{min-width:44px;min-height:44px}
+}
+.short{display:none}
+@media(max-width:560px){
+  .top .pills{flex-wrap:nowrap}
+  .top .pill{padding:0 10px}
+  .top .long{display:none}
+  .top .short{display:inline}
+}

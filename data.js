@@ -23,12 +23,17 @@ const PROJETS = [
     client: "Projet personnel",
     court: "Un mois et demi de voyage au Pérou, au Brésil et au Costa Rica.",
     texte: [
-      "Reportage photo d'un voyage d'un mois et demi en Amérique du Sud : Pérou, Brésil et Costa Rica.",
-      "Volcans, plages, marchés, carnaval de Rio : des images de la vie de tous les jours et des paysages."
+      "Un court extrait du reportage photo réalisé pendant un mois et demi de voyage en Amérique du Sud : Pérou, Brésil et Costa Rica.",
+      "Une sélection par pays. Faites défiler chaque série sur le côté pour voir les autres photos."
     ],
     videos: [],
     miniature: "images/amerique-du-sud/miniature.jpg",
-    images: ["images/amerique-du-sud/01.jpg", "images/amerique-du-sud/02.jpg", "images/amerique-du-sud/03.jpg", "images/amerique-du-sud/04.jpg", "images/amerique-du-sud/05.jpg", "images/amerique-du-sud/06.jpg", "images/amerique-du-sud/07.jpg", "images/amerique-du-sud/08.jpg", "images/amerique-du-sud/09.jpg", "images/amerique-du-sud/10.jpg", "images/amerique-du-sud/11.jpg", "images/amerique-du-sud/12.jpg", "images/amerique-du-sud/13.jpg", "images/amerique-du-sud/14.jpg", "images/amerique-du-sud/15.jpg", "images/amerique-du-sud/16.jpg"]
+    images: [],
+    pays: [
+      { nom: "Pérou", photos: [["images/amerique-du-sud/perou/01.jpg", 1600, 928], ["images/amerique-du-sud/perou/02.jpg", 1600, 915], ["images/amerique-du-sud/perou/03.jpg", 1600, 947], ["images/amerique-du-sud/perou/04.jpg", 1108, 1600], ["images/amerique-du-sud/perou/05.jpg", 1289, 1600], ["images/amerique-du-sud/perou/06.jpg", 1173, 1600], ["images/amerique-du-sud/perou/07.jpg", 1295, 1600], ["images/amerique-du-sud/perou/08.jpg", 920, 1600], ["images/amerique-du-sud/perou/09.jpg", 1066, 1600], ["images/amerique-du-sud/perou/10.jpg", 1298, 1600]] },
+      { nom: "Brésil", photos: [["images/amerique-du-sud/bresil/01.jpg", 920, 1600], ["images/amerique-du-sud/bresil/02.jpg", 975, 1600]] },
+      { nom: "Costa Rica", photos: [["images/amerique-du-sud/costa-rica/01.jpg", 1292, 1600], ["images/amerique-du-sud/costa-rica/02.jpg", 945, 1600], ["images/amerique-du-sud/costa-rica/03.jpg", 1600, 920], ["images/amerique-du-sud/costa-rica/04.jpg", 1600, 934], ["images/amerique-du-sud/costa-rica/05.jpg", 913, 1600], ["images/amerique-du-sud/costa-rica/06.jpg", 1600, 920], ["images/amerique-du-sud/costa-rica/07.jpg", 1600, 887], ["images/amerique-du-sud/costa-rica/08.jpg", 1600, 789], ["images/amerique-du-sud/costa-rica/09.jpg", 1600, 913], ["images/amerique-du-sud/costa-rica/10.jpg", 1600, 913]] }
+    ]
   },
   {
     id: "photobooth",

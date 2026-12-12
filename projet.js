@@ -15,7 +15,7 @@ if (i < 0) {
   const lecteur = ([vid, t]) => `<div class="yt" data-id="${vid}" data-t="${t}"></div>`;
   const media = p.videos.length
     ? `<div class="vids">${p.videos.map(lecteur).join('')}</div>`
-    : p.images.length ? '' : `<div class="thumb big">${visuel(p, false)}</div>`;
+    : (p.images.length || p.pays) ? '' : `<div class="thumb big">${visuel(p, false)}</div>`;
   const galerie = p.images.length
     ? `<div class="gal">${p.images.map(src => `<img src="${src}" alt="${p.titre}" loading="lazy">`).join('')}</div>` : '';
 
@@ -28,10 +28,32 @@ if (i < 0) {
     ${media}
     <div class="box ptext">${p.texte.map(t => `<p>${t}</p>`).join('')}</div>
     ${galerie}
+    ${(p.pays || []).map(pays => `
+    <section class="pays">
+      <div class="pays-h">
+        <h2>${pays.nom} <span>${pays.photos.length} photos</span></h2>
+        <div class="fl">
+          <button type="button" class="pill" data-d="-1" aria-label="Photos précédentes">←</button>
+          <button type="button" class="pill" data-d="1" aria-label="Photos suivantes">→</button>
+        </div>
+      </div>
+      <div class="track" tabindex="0" aria-label="Photos : ${pays.nom}">${pays.photos.map(([src, w, h]) =>
+        `<img src="${src}" width="${w}" height="${h}" alt="${p.titre}, ${pays.nom}" loading="lazy">`).join('')}</div>
+    </section>`).join('')}
     <div class="pn">
       <a class="pill" href="projet.html?p=${prev.id}">← ${prev.titre}</a>
       <a class="pill" href="projet.html?p=${next.id}">${next.titre} →</a>
     </div>`;
+
+  // Séries par pays : défilement latéral
+  page.querySelectorAll('.pays').forEach(sec => {
+    const track = sec.querySelector('.track');
+    const go = d => track.scrollBy({ left: d * track.clientWidth * 0.8, behavior: 'smooth' });
+    sec.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => go(+b.dataset.d)));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+  });
 
   // YouTube : miniature d'abord, lecteur chargé au clic
   page.querySelectorAll('.yt').forEach(el => {

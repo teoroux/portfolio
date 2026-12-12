@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>try{if(localStorage.getItem("nuit")==="1")document.documentElement.classList.add("nuit")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Téo Roux · Photo, vidéo, design</title>
@@ -19,26 +20,28 @@
 <body>
 <nav class="top">
   <div class="pills">
-    <a class="pill logo" href="#top" aria-label="Accueil"><img src="images/icons/photo-w.svg" alt=""></a>
+    <a class="pill logo" href="#top" aria-label="Accueil"><img class="ui" src="images/icons/photo-w.svg" alt=""></a>
     <a class="pill" href="#projets">Projets</a>
     <a class="pill" href="#apropos">À propos</a>
   </div>
-  <a class="pill" href="#contact">Me contacter</a>
+  <div class="pills">
+    <button type="button" class="pill nuitbtn" aria-label="Mode nuit" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg></button>
+    <a class="pill" href="#contact"><span class="long">Me contacter</span><span class="short">Contact</span></a>
+  </div>
 </nav>
 
 <main id="top">
   <header class="hero">
     <div class="tilt">
-      <div class="chead"><img class="clogo" src="images/icons/photo-w.svg" alt=""></div>
+      <div class="chead"><img class="clogo ui" src="images/icons/photo-w.svg" alt=""></div>
       <h1>Téo Roux</h1>
       <p class="sub">Photographe, vidéaste et graphiste. Je crée des images pour les clubs, les marques et les artistes.</p>
       <ul class="offer">
-        <li><i aria-hidden="true"><img src="images/icons/video-w.svg" alt=""></i><div><b>Vidéo</b><span>Documentaires, clips, reels</span></div></li>
-        <li><i aria-hidden="true"><img src="images/icons/photo-w.svg" alt=""></i><div><b>Photo</b><span>Reportage, sport, événements</span></div></li>
-        <li><i aria-hidden="true"><img src="images/icons/design-w.svg" alt=""></i><div><b>Design</b><span>Logos, affiches, étiquettes</span></div></li>
+        <li><i aria-hidden="true"><img class="ui" src="images/icons/video-w.svg" alt=""></i><div><b>Vidéo</b><span>Documentaires, clips, reels</span></div></li>
+        <li><i aria-hidden="true"><img class="ui" src="images/icons/photo-w.svg" alt=""></i><div><b>Photo</b><span>Reportage, sport, événements</span></div></li>
+        <li><i aria-hidden="true"><img class="ui" src="images/icons/design-w.svg" alt=""></i><div><b>Design</b><span>Logos, affiches, étiquettes</span></div></li>
       </ul>
     </div>
-    <a class="pill big" href="#contact">Me contacter</a>
   </header>
 
   <section id="projets">
@@ -70,5 +73,6 @@
 
 <script src="data.js"></script>
 <script src="main.js"></script>
+<script src="nuit.js"></script>
 </body>
 </html>
