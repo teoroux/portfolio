@@ -8,12 +8,28 @@
 //  - court  : la phrase sous la miniature
 //  - texte  : paragraphes de la page du projet
 //  - videos : [["identifiant YouTube", "titre"], ...]
-//  - images : ["images/mon-projet-1.jpg", ...] (la 1re sert de miniature)
+//  - images : ["images/mon-projet-1.jpg", ...] (galerie ; la 1re sert de miniature)
+//  - miniature : (facultatif) image précise pour la vignette
 //  - mot    : mot affiché en attendant une image
 // ============================================================
 const CATEGORIES = ["Vidéo", "Photo", "Design", "Autre"];
 
 const PROJETS = [
+  {
+    id: "amerique-du-sud",
+    titre: "Amérique du Sud",
+    cat: "Photo",
+    date: "2026-03",
+    client: "Projet personnel",
+    court: "Un mois et demi de voyage au Pérou, au Brésil et au Costa Rica.",
+    texte: [
+      "Reportage photo d'un voyage d'un mois et demi en Amérique du Sud : Pérou, Brésil et Costa Rica.",
+      "Volcans, plages, marchés, carnaval de Rio : des images de la vie de tous les jours et des paysages."
+    ],
+    videos: [],
+    miniature: "images/amerique-du-sud/miniature.jpg",
+    images: ["images/amerique-du-sud/01.jpg", "images/amerique-du-sud/02.jpg", "images/amerique-du-sud/03.jpg", "images/amerique-du-sud/04.jpg", "images/amerique-du-sud/05.jpg", "images/amerique-du-sud/06.jpg", "images/amerique-du-sud/07.jpg", "images/amerique-du-sud/08.jpg", "images/amerique-du-sud/09.jpg", "images/amerique-du-sud/10.jpg", "images/amerique-du-sud/11.jpg", "images/amerique-du-sud/12.jpg", "images/amerique-du-sud/13.jpg", "images/amerique-du-sud/14.jpg", "images/amerique-du-sud/15.jpg", "images/amerique-du-sud/16.jpg"]
+  },
   {
     id: "photobooth",
     titre: "Photobooth",
@@ -59,10 +75,9 @@ const PROJETS = [
     client: "Joseph Bottreau, tatoueur",
     court: "Clip pour un salon de tatouage.",
     texte: [
-      "Une vidéo de rentrée pour le tatoueur Joseph Bottreau, en totale liberté créative : son salon installé en pleine nature, des ralentis, de l'IA et des textes d'Albert Camus.",
-      "La seconde vidéo est notre première collaboration, quelques années plus tôt."
+      "Une vidéo de rentrée pour le tatoueur Joseph Bottreau, en totale liberté créative : son salon installé en pleine nature, des ralentis, de l'IA et des textes d'Albert Camus."
     ],
-    videos: [["yF5LWyvgkcM", "Le Créateur"], ["AdnnCGa-SJM", "Première vidéo"]],
+    videos: [["yF5LWyvgkcM", "Le Créateur"]],
     images: []
   },
   {
@@ -146,8 +161,8 @@ const PROJETS = [
 PROJETS.sort((a, b) => b.date.localeCompare(a.date));
 const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const annee = p => p.date.slice(0, 4);
-const miniature = p => p.images.length ? p.images[0]
-  : p.videos.length ? `https://i.ytimg.com/vi/${p.videos[0][0]}/hqdefault.jpg` : null;
+const miniature = p => p.miniature || (p.images.length ? p.images[0]
+  : p.videos.length ? `https://i.ytimg.com/vi/${p.videos[0][0]}/hqdefault.jpg` : null);
 const visuel = (p, lazy = true) => {
   const src = miniature(p);
   return src

@@ -112,9 +112,6 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2l14 14M16 2L2 16' stroke='white' stroke-width='3.6' stroke-linecap='butt'/%3E%3C/svg%3E") center/contain no-repeat}
 .info{padding-right:28px}
 
-/* Contact penché dans l'autre sens */
-#contact .box.dark{transform:rotate(2deg);box-shadow:0 0 0 5px var(--ink);margin-inline:6px}
-#contact .box.dark::after{content:"";position:absolute;top:18px;right:18px;width:18px;height:18px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2l14 14M16 2L2 16' stroke='white' stroke-width='3.6' stroke-linecap='butt'/%3E%3C/svg%3E") center/contain no-repeat}
 #contact .box.dark{position:relative}
 
@@ -125,7 +122,6 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
   .info{align-self:center;padding-right:24px}
   .tilt::after,.row::after{top:12px;right:12px;width:14px;height:14px}
 }
-#contact .box.dark>p{padding-right:30px}
 
 /* Logos */
 .logo img{width:30px;height:30px}
@@ -146,3 +142,21 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
   .info p{-webkit-line-clamp:1;margin:2px 0 6px}
   .clogo{width:40px;height:40px}
 }
+
+/* Fenêtres À propos et Contact, penchées en sens inverse */
+.win{position:relative;box-shadow:0 0 0 5px var(--ink);margin-inline:6px;padding-top:20px}
+.win h2{font:700 clamp(28px,6vw,34px)/1.1 var(--font);color:#fff;margin:0 40px 4px 0;letter-spacing:-.01em}
+.win p{color:#ebebeb}
+.win-a{transform:rotate(-2deg)}
+.win-c{transform:rotate(2deg)}
+.win::after{content:"";position:absolute;top:18px;right:18px;width:20px;height:20px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2l14 14M16 2L2 16' stroke='white' stroke-width='3.6' stroke-linecap='butt'/%3E%3C/svg%3E") center/contain no-repeat}
+#apropos{margin-top:88px}
+
+/* Croix plus grande sur la carte d'accueil */
+.tilt::after{top:20px;right:20px;width:28px;height:28px}
+@media(max-width:560px){.tilt::after{top:18px;right:18px;width:24px;height:24px}}
+
+/* Galerie : photos entières, sans recadrage */
+.gal{display:block;columns:2 260px;column-gap:8px;margin-top:8px}
+.gal img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;margin-bottom:8px;break-inside:avoid}
