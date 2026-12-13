@@ -27,7 +27,7 @@ h2{font:500 22px var(--font);margin:0 0 16px 4px}
 
 /* Carte inclinée */
 .hero{display:grid;justify-items:center;text-align:center;padding-top:16px}
-.tilt{width:min(100%,360px);background:var(--ink);color:#fff;border-radius:28px;padding:22px 18px 18px;text-align:left;transform:rotate(-3deg);box-shadow:0 0 0 5px var(--ink)}
+.tilt{width:min(100%,360px);background:var(--ink);color:#fff;border-radius:28px;padding:22px 18px 18px;text-align:left;transform:rotate(var(--rot,-3deg));box-shadow:0 0 0 5px var(--ink)}
 .tag{display:inline-block;background:#fff;color:var(--ink);font:500 13px var(--font);border-radius:8px;padding:3px 9px}
 .tilt h1{font:500 clamp(38px,9vw,46px)/1 var(--font);margin:40px 0 10px;letter-spacing:-.02em}
 .sub{font-size:19px;line-height:1.3;color:#ebebeb;margin-bottom:20px}
@@ -146,8 +146,8 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
 .win{position:relative;box-shadow:0 0 0 5px var(--ink);margin-inline:6px;padding-top:20px}
 .win h2{font:700 clamp(28px,6vw,34px)/1.1 var(--font);color:#fff;margin:0 40px 4px 0;letter-spacing:-.01em}
 .win p{color:#ebebeb}
-.win-a{transform:rotate(-2deg)}
-.win-c{transform:rotate(2deg)}
+.win-a{transform:rotate(var(--rot,-2deg))}
+.win-c{transform:rotate(var(--rot,2deg))}
 .win::after{content:"";position:absolute;top:18px;right:18px;width:20px;height:20px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2l14 14M16 2L2 16' stroke='white' stroke-width='3.6' stroke-linecap='butt'/%3E%3C/svg%3E") center/contain no-repeat}
 #apropos{margin-top:88px}
@@ -164,7 +164,8 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 20px 40px}
 html.nuit{background:#fff;filter:invert(1)}
 html.nuit img:not(.ui),html.nuit iframe{filter:invert(1)}
 .nuitbtn{min-width:50px;padding:0 14px;justify-content:center}
-.nuitbtn[aria-pressed="true"] svg{transform:scaleX(-1)}
+.nuitbtn .soleil,html.nuit .nuitbtn .lune{display:none}
+html.nuit .nuitbtn .soleil{display:block}
 @media(max-width:560px){.top .nuitbtn{min-width:44px;padding:0 10px}}
 
 /* Séries par pays : défilement latéral */
@@ -174,11 +175,12 @@ html.nuit img:not(.ui),html.nuit iframe{filter:invert(1)}
 .pays-h h2 span{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px}
 .fl{display:flex;gap:4px}
 .fl .pill{min-width:50px;justify-content:center;padding:0}
-.track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:8px;border-radius:16px}
+.track{display:flex;align-items:center;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:8px;border-radius:16px}
 .track:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.track img{flex:none;height:min(60vh,440px);width:auto;scroll-snap-align:start;border-radius:16px;background:var(--soft)}
+.track{--H:min(60vh,440px)}
+.track img{flex:none;max-width:100%;width:min(calc(var(--H) * var(--r)),100%);height:auto;aspect-ratio:var(--r);object-fit:contain;scroll-snap-align:start;border-radius:16px;background:var(--soft)}
 @media(max-width:560px){
-  .track img{height:min(52vh,340px)}
+  .track{--H:min(52vh,340px)}
   .fl .pill{min-width:44px;min-height:44px}
 }
 .short{display:none}

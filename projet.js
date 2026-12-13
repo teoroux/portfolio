@@ -38,7 +38,7 @@ if (i < 0) {
         </div>
       </div>
       <div class="track" tabindex="0" aria-label="Photos : ${pays.nom}">${pays.photos.map(([src, w, h]) =>
-        `<img src="${src}" width="${w}" height="${h}" alt="${p.titre}, ${pays.nom}" loading="lazy">`).join('')}</div>
+        `<img src="${src}" width="${w}" height="${h}" style="--r:${w}/${h}" alt="${p.titre}, ${pays.nom}" loading="lazy">`).join('')}</div>
     </section>`).join('')}
     <div class="pn">
       <a class="pill" href="projet.html?p=${prev.id}">← ${prev.titre}</a>
