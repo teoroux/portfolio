@@ -50,6 +50,43 @@
     <p id="empty" class="empty">Ton premier trajet apparaîtra ici, avec sa carte, sa distance et sa durée.</p>
     <p id="sync" class="note" hidden></p>
   </section>
+
+  <section class="walks">
+    <h2>Réglages</h2>
+    <button id="homeBtn" class="line"><span><strong>Maison</strong><span id="homeTxt"></span></span><span aria-hidden="true">›</span></button>
+    <button id="pairBtn" class="line"><span><strong>Relier les téléphones</strong><span id="pairTxt"></span></span><span aria-hidden="true">›</span></button>
+    <a id="apkRow" class="line" href="koda-android.apk"><span><strong>App Android automatique</strong><span>Détecte les balades toute seule, sans rien ouvrir</span></span><span aria-hidden="true">↓</span></a>
+  </section>
+</main>
+
+<main id="setup" class="view" hidden>
+  <div class="head">
+    <button id="back2" aria-label="Retour à l'accueil">‹ Retour</button>
+    <h1 class="small">Réglages</h1>
+  </div>
+  <section class="card">
+    <h2>Maison</h2>
+    <p>Avec la maison enregistrée, la balade démarre quand tu la quittes et se termine toute seule quand tu rentres. Sa position reste sur ce téléphone et dans votre code.</p>
+    <p id="homeState" class="soft" role="status"></p>
+    <button id="setHome" class="primary">Je suis à la maison : l'enregistrer ici</button>
+    <button id="clearHome">Oublier la maison</button>
+  </section>
+  <section class="card">
+    <h2>Relier les téléphones</h2>
+    <p>Vos trajets passent chiffrés d'un téléphone à l'autre : sans votre code, personne ne peut les lire.</p>
+    <div id="paired" class="stack-gap">
+      <code id="code"></code>
+      <div class="row"><button id="copy">Copier</button><button id="share">Partager</button></div>
+      <p class="soft">Garde ce code entre vous deux : il ouvre vos trajets. Colle-le sur l'autre téléphone, dans cette page et dans l'app Android.</p>
+      <button id="changeCode">Utiliser un autre code</button>
+    </div>
+    <div id="unpaired" class="stack-gap">
+      <button id="makeCode" class="primary">Créer un code</button>
+      <label for="paste">Ou colle le code reçu :</label>
+      <div class="row"><input id="paste" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="koda:…"><button id="usePaste">Valider</button></div>
+      <p id="pasteErr" class="err" role="alert" hidden></p>
+    </div>
+  </section>
 </main>
 
 <main id="rec" class="full" hidden>
