@@ -205,7 +205,7 @@ function renderHome() {
     return `<li class="${cls}" aria-label="${say}"><small>${fmtWd.format(new Date(d * DAY)).replace(".", "")}</small><svg aria-hidden="true"><use href="#paw"/></svg><b>${x?.w && x.km != null ? NUM1.format(x.km) : ""}</b></li>`;
   }).join("");
   $("list").innerHTML = walks.slice().sort((a, b) => b.start - a.start).map(w => {
-    const tag = w.by !== me ? (w.auto ? " · détectée sur l'autre téléphone" : " · de l'autre téléphone") : w.logged ? "" : ' · <span class="wait">à envoyer aux widgets</span>';
+    const tag = w.by !== me ? (w.auto ? " · détectée par l'app Android" : " · de l'autre téléphone") : w.logged ? "" : ' · <span class="wait">à envoyer aux widgets</span>';
     return `<li><button data-id="${w.id.replace(/[^\w-]/g, "")}">${thumb(w.pts)}<div><strong>${cap(fmtDay.format(w.start))} · ${hm(w.start)}</strong><span>${NUM2.format(w.m / 1000)} km · ${dur(w.min)}${tag}</span></div></button></li>`;
   }).join("");
   $("empty").hidden = walks.length > 0;
@@ -349,7 +349,7 @@ function openDetail(w) {
 }
 function renderMore(w) {
   const gap = w.gaps ? ` · ${w.gaps} coupure${w.gaps > 1 ? "s" : ""} (${dur(Math.max(1, Math.round(w.gapSec / 60)))}) complétée${w.gaps > 1 ? "s" : ""} en ligne droite` : "";
-  const from = w.by !== me ? (w.auto ? " · détectée automatiquement sur l'autre téléphone" : " · enregistrée sur l'autre téléphone") : w.autoEnd ? " · terminée au retour à la maison" : "";
+  const from = w.by !== me ? (w.auto ? " · détectée automatiquement par l'app Android" : " · enregistrée sur l'autre téléphone") : w.autoEnd ? " · terminée au retour à la maison" : "";
   const sent = w.lost ? " · <em>pas gardé : mémoire du téléphone indisponible</em>" : w.by !== me ? "" : w.logged ? " · ajoutée aux widgets" : " · <em>pas encore ajoutée aux widgets (réseau)</em>";
   $("dMore").innerHTML = `Départ ${hm(w.start)}, retour ${hm(w.end)}${from}${gap}${sent}`;
 }
