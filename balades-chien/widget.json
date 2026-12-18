@@ -1,0 +1,21 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Balades du chien",
+  "prompt": "Un widget pour 2 personnes pour gérer les balades de mon chien : un compteur par jour qu'on coche si la balade est faite ou pas ; si on clique dessus, le détail de la balade en kilomètres et en temps. Sur le widget, les 3 jours précédents, aujourd'hui et les 3 jours qui arrivent, faite ou pas. Les deux téléphones reliés, pour moi et ma chérie, pour que ce soit corrélé.",
+  "look": {
+    "level": 3,
+    "style": "Paw trail",
+    "move": "symbol",
+    "idea": "La balade du jour est-elle faite, et la semaine",
+    "hero": "l'état du jour choisi : Faite, À faire ou Pas faite",
+    "archetype": "tiles",
+    "palette": "deep sky",
+    "type": "default, hero Bold 28 or 34, rest 15 and 13"
+  },
+  "hosts": ["ntfy.sh"],
+  "connector": null,
+  "input": { "action": "log", "hint": "km et minutes, ex. 3,2 km 45 min", "sample": "3,2 km 45 min" },
+  "updates": [
+    { "kind": "poll", "origin": "inferred", "minutes": 30 },
+    { "kind": "clock", "origin": "inferred", "every": 1440 }
+  ]
+}

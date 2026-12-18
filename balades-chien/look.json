@@ -1,0 +1,55 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "7 days in a row: 3 past, today, 3 to come; each day walked or not, with a tick; tap a day to see its km and walk time; shared by 2 people",
+  "asked": "none",
+  "theme": "dog walk",
+  "manner": null,
+  "build": "bike",
+  "ideas": [
+    {
+      "name": "Paw trail",
+      "body": "keys: 7 day cells in a row, each a paw print, under them the chosen day's km and minutes",
+      "move": "symbol",
+      "holds": "solid paw = walk done, pale paw = not yet, lit ring = chosen day, words give km and time",
+      "own": false,
+      "ground": "#F3E6CC #E6D2AC #2F6B3A, dark #231C14 #352A1F #8FD19E",
+      "rows": "one detail line: km and minutes, then who ticked",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Park lane",
+      "body": "lane: a path with 7 stops, today in the middle, km written under each walked stop",
+      "move": "lane",
+      "holds": "stop filled = walked, label under = km",
+      "own": false,
+      "ground": "#E7F0E2 #D3E3CA #1F5F3A, dark #15201A #1F2E25 #8FD19E",
+      "rows": "detail box under the lane",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Day tags",
+      "body": "tags: 7 small tags like collar tags, each with the day and a tick, the chosen one opens its km and time",
+      "move": "tag",
+      "holds": "each tag is a day, a tick when walked",
+      "own": false,
+      "ground": "#FBEFE3 #F1DDC8 #B5502A, dark #241A14 #33261D #F2A07B",
+      "rows": "one line under the tags",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Plain week",
+      "body": "keys: 7 day letters with a tick under each, one box with today's km and time",
+      "move": "keys",
+      "holds": "tick under the day = walked",
+      "own": false,
+      "ground": "#F5F2EC #E9E3D8 #2F5D8A, dark #1A1C20 #262A31 #9CC3F0",
+      "rows": "one box line",
+      "fit": 3,
+      "calm": true
+    }
+  ]
+}
