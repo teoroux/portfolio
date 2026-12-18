@@ -24,6 +24,7 @@ const store = {
 const rnd = n => crypto.getRandomValues(new Uint8Array(n));
 const hex = b => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
 const me = store.get("appareil", null) || (() => { const id = "web-" + hex(rnd(4)); store.set("appareil", id); return id; })();
+const nat = window.KodaNative || null; // dans l'app Android : elle détecte les balades, cette page les montre
 
 // DISTANCES
 const R = 6371008.8, rad = x => (x * Math.PI) / 180;
@@ -212,6 +213,7 @@ function renderHome() {
   $("sync").hidden = !offline;
   $("sync").textContent = "Hors ligne : les nouvelles balades seront envoyées au retour du réseau.";
   $("homeTxt").textContent = home ? "Départ et retour automatiques" : "À définir pour le départ et le retour automatiques";
+  if (nat) $("natTxt").textContent = nat.status() || "Détection automatique active";
   $("pairTxt").textContent = pair ? "Reliés : trajets partagés, chiffrés" : "Trajets gardés sur ce téléphone seulement";
 }
 function thumb(pts, s = 56) {
@@ -409,6 +411,10 @@ $("list").onclick = e => { const b = e.target.closest("button[data-id]"); const 
 $("back").onclick = () => { show("home"); renderHome(); };
 $("gpx").onclick = () => current && exportGpx(current);
 $("del").onclick = () => current && ask("Supprimer ce trajet ? Il disparaît aussi de l'autre téléphone, et ses km sont retirés des widgets.", "Garder", "Supprimer", async () => {
+  if (nat && current.by === nat.me()) { // trajet détecté par l'app Android : c'est elle qui le retire, même hors ligne
+    nat.remove(current.id); gone[current.id] = Date.now(); store.set("supprimes", gone);
+    walks = walks.filter(x => x.id !== current.id); await dropWalk(current.id); current = null; show("home"); renderHome(); return;
+  }
   try { await removeWalk(current); current = null; show("home"); renderHome(); }
   catch { $("dMore").innerHTML = "<em>Pas de réseau : réessaie plus tard pour supprimer ce trajet.</em>"; }
 });
@@ -439,10 +445,28 @@ const standalone = matchMedia("(display-mode: standalone)").matches || navigator
 if (!("geolocation" in navigator) || !isSecureContext) { $("hint").textContent = "Le GPS n'est pas disponible sur cette page : ouvre-la en https dans Safari ou Chrome."; $("hint").hidden = false; $("go").disabled = true; }
 else if (!standalone) { $("hint").textContent = /iPhone|iPad|Macintosh.*Mobile/.test(navigator.userAgent) ? "Pour l'ouvrir comme une app : Partager › Sur l'écran d'accueil." : "Pour l'ouvrir comme une app : menu ⋮ › Ajouter à l'écran d'accueil."; $("hint").hidden = false; }
 $("apkRow").hidden = /iPhone|iPad/.test(navigator.userAgent);
+async function fromNative() { // code, maison, carnet et trajets de l'app Android, sans attendre le réseau
+  try {
+    const c = parseCode(nat.code() || "");
+    if (c && pair?.key !== c.key) await usePair(c.key);
+    if (c?.home) { home = c.home; store.set("maison", home); }
+    merge(JSON.parse(nat.log() || "{}")); store.set("carnet", log);
+    await apply(JSON.parse(nat.walks() || "[]"));
+  } catch { }
+}
+if (nat) {
+  for (const id of ["go", "hint", "apkRow", "homeBtn", "pairBtn", "gpx"]) $(id).hidden = true;
+  $("natRow").hidden = false;
+  $("natRow").onclick = () => nat.settings();
+  $("empty").textContent = "Les balades détectées apparaîtront ici, avec leur carte, leur distance et leur durée.";
+  window.kodaRefresh = async () => { await fromNative(); if (!$("home").hidden) renderHome(); sync(); };
+  window.kodaBack = () => { if (!$("home").hidden) return false; show("home"); renderHome(); return true; };
+}
 (async () => {
   try { walks = await tx("readonly", s => s.getAll()); } catch { walks = []; }
   for (const id of Object.keys(gone)) if (Date.now() - gone[id] > 40 * DAY) delete gone[id];
   if (pair) await usePair(pair.key).catch(() => { pair = null; store.del("paire"); });
+  if (nat) await fromNative();
   navigator.storage?.persist?.().catch(() => { });
   if (rec) openRec(); else { show("home"); renderHome(); }
   sync();

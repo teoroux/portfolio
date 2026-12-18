@@ -157,6 +157,14 @@ class Store(ctx: Context) {
     fun pending(): List<String> = JSONArray(p.getString("pending", "[]")!!).let { a -> (0 until a.length()).map { a.getString(it) } }
     @Synchronized fun addPending(id: String) = p.edit().putString("pending", JSONArray(pending() + id).toString()).apply()
     @Synchronized fun clearPending(done: List<String>) = p.edit().putString("pending", JSONArray(pending() - done.toSet()).toString()).apply()
+    // Coches faites à la main dans le widget, en attente d'envoi.
+    fun manual(): JSONObject = JSONObject(p.getString("manual", "{}")!!)
+    @Synchronized fun addManual(day: String, e: JSONObject) = p.edit().putString("manual", manual().put(day, e).toString()).apply()
+    @Synchronized fun clearManual(sent: JSONObject) {
+        val m = manual()
+        for (k in sent.keys().asSequence().toList()) if (m.optJSONObject(k)?.optLong("t") == sent.optJSONObject(k)?.optLong("t")) m.remove(k)
+        p.edit().putString("manual", m.toString()).apply()
+    }
     var lastRelay: Long
         get() = p.getLong("lastRelay", 0)
         set(v) = p.edit().putLong("lastRelay", v).apply()
@@ -249,7 +257,7 @@ object Sync {
             .put("c", c.substring(p * PART, min(c.length, (p + 1) * PART))).toString())
     }
 
-    private fun toShared(w: JSONObject) = JSONObject().put("type", "walk").put("id", w.optString("id")).put("by", w.optString("by"))
+    fun toShared(w: JSONObject) = JSONObject().put("type", "walk").put("id", w.optString("id")).put("by", w.optString("by"))
         .put("auto", w.optBoolean("auto")).put("start", w.optLong("start")).put("end", w.optLong("end")).put("m", w.optLong("m"))
         .put("gaps", w.optInt("gaps")).put("gapSec", w.optInt("gapSec")).put("q", w.optJSONArray("q") ?: JSONArray())
 
@@ -273,9 +281,16 @@ object Sync {
     // Tout le travail réseau : carnet des widgets, trajets chiffrés reçus et envoyés, suppressions.
     // Ce téléphone, toujours allumé, renvoie aussi les trajets de la semaine toutes les 8 h,
     // car ntfy.sh ne garde les messages que 12 h : l'app web les retrouve quand on l'ouvre.
-    @Synchronized fun run(ctx: Context) {
+    @Synchronized fun run(ctx: Context) = try { work(ctx) } finally { KodaWidget.updateAll(ctx) }
+
+    private fun mergeManual(log: JSONObject, man: JSONObject) {
+        for (k in man.keys()) { val e = man.getJSONObject(k); if (e.optLong("t") > (log.optJSONObject(k)?.optLong("t") ?: 0L)) log.put(k, JSONObject(e.toString())) }
+    }
+
+    private fun work(ctx: Context) {
         val s = Store(ctx); val now = System.currentTimeMillis()
         val log = s.log(); val newest = pullLog(log)
+        val man = s.manual(); mergeManual(log, man)
         val walks = s.walks(); val gone = s.gone(); val link = s.link()
         if (link != null) apply(pullEnc(link), walks, gone, now)
 
@@ -286,11 +301,11 @@ object Sync {
         }
         val todo = walks.filter { it.optString("by") == s.me && !it.optBoolean("logged") }
         todo.forEach { addWalk(log, it, 1, now) }
-        if (todo.isNotEmpty() || dels.isNotEmpty() || (log.length() > 0 && now - newest > 6 * HOUR)) {
+        if (todo.isNotEmpty() || dels.isNotEmpty() || man.length() > 0 || (log.length() > 0 && now - newest > 6 * HOUR)) {
             Net.send(CHANNEL, "PUT", JSONObject().put("app", "balades").put("log", log).toString())
             todo.forEach { it.put("logged", true) }
         }
-        s.saveLog(log); s.saveWalks(walks); s.clearPending(pend)
+        mergeManual(log, s.manual()); s.saveLog(log); s.saveWalks(walks); s.clearPending(pend); s.clearManual(man)
 
         if (link != null) {
             val since = now - SHARE_DAYS * DAY

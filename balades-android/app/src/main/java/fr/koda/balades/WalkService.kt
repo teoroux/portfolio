@@ -50,6 +50,8 @@ class WalkService : Service() {
         private const val ID_SERVICE = 1
         private const val GOOD = 35f
         private const val MIN_WALK = 10 * 60_000L
+        /** Ce que dit la notification permanente, affiché aussi dans l'app. */
+        @Volatile var state = ""
 
         fun start(ctx: Context, action: String? = null, events: IntArray? = null) {
             if (ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return
@@ -242,6 +244,7 @@ class WalkService : Service() {
             t.start == 0L -> "Tu marches : la balade commence en quittant la maison."
             else -> "Balade en cours depuis ${Fmt.hm(t.start)} · ${Fmt.km(t.m)}"
         }
+        state = text
         return Notification.Builder(this, CH_SERVICE).setSmallIcon(R.drawable.ic_stat_paw).setContentTitle("Balades de Koda")
             .setContentText(text).setStyle(Notification.BigTextStyle().bigText(text)).setOngoing(true).setContentIntent(openApp()).build()
     }

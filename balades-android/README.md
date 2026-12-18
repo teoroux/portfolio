@@ -6,6 +6,10 @@ Le trajet, les km et la durée vont dans les widgets (canal ntfy.sh en clair : d
 
 - En veille : position économe toutes les 2 min et détection d'activité de Google.
 - En marche : GPS précis toutes les 5 s. Fin au retour à la maison, après 6 min sans bouger, ou en voiture.
+- L'écran de l'app affiche la page `balades/` (jours, trajets, cartes) ; elle lit les balades détectées
+  par un pont JavaScript (`KodaNative`), sans attendre le réseau. Les réglages sont dans « Détection automatique ».
+- Widget d'écran d'accueil (`KodaWidget`, 4 × 2) : 3 jours avant, aujourd'hui, 3 jours après, et un bouton
+  pour cocher la journée à la main. Il se met à jour toutes les 30 min et après chaque balade.
 - Toutes les 3 h : échange avec les widgets ; toutes les 8 h : renvoi chiffré des trajets de la semaine,
   car ntfy.sh ne garde les messages que 12 h.
 
