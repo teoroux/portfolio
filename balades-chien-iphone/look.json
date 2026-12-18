@@ -1,0 +1,59 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "7 days in a row: 3 past, today, 3 to come; each day walked or not, with a tick; tap a day to see its km and walk time; shared by 2 people",
+  "asked": "keep the look of the Android widget that the person loves: deep blue ground, yellow paw prints in a row, one per day",
+  "theme": true,
+  "build": "bike",
+  "things": ["paw print", "leash", "collar tag", "park path", "water bowl", "ball"],
+  "ideas": [
+    {
+      "name": "Paw trail",
+      "body": "7 day cells in a row, each a paw print, yellow on deep blue; the chosen day's state as hero with a tick",
+      "holds": "solid yellow paw = walk done, faint paw = not yet, box behind = chosen day, words give km and time",
+      "detail": "no map, no scene",
+      "own": false,
+      "ground": "#045A7E #014867 #FED48C, dark #003A54 #012A3E #FED48C",
+      "type": "default",
+      "rows": "km and minutes of the chosen day as stepper rows",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Collar tags",
+      "body": "7 round collar tags on a line, the walked ones filled in brass",
+      "holds": "each tag is a day, filled = walked, km under",
+      "detail": "no ring, no chain",
+      "own": false,
+      "ground": "#1B4332 #24553F #F2C14E, dark #0F2A1F #183A2B #F2C14E",
+      "type": "rounded",
+      "rows": "one line of km and time",
+      "fit": 2,
+      "calm": false
+    },
+    {
+      "name": "Park path",
+      "body": "a path from left to right with 7 stops, today in the middle",
+      "holds": "stop filled = walked",
+      "detail": "no trees, no grass",
+      "own": false,
+      "ground": "#E8F3E4 #D2E6CB #2D6A4F, dark #14231B #1D3326 #95D5B2",
+      "type": "default",
+      "rows": "details under the path",
+      "fit": 2,
+      "calm": false
+    },
+    {
+      "name": "Plain week",
+      "body": "white card, 7 day letters with a tick under each, blue for the data",
+      "holds": "tick under the day = walked",
+      "detail": "no object",
+      "own": false,
+      "ground": "#FFFFFF #F2F2F7 #2F5D8A, dark #1C1C1E #2C2C2E #9CC3F0",
+      "type": "default",
+      "rows": "one line of km and time",
+      "fit": 2,
+      "calm": true
+    }
+  ]
+}
