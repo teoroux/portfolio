@@ -1,5 +1,18 @@
 # Balades de Koda : app Android
 
+> **En pause depuis décembre 2026.** L'app n'est plus en ligne : le site ne garde qu'une page « en pause »,
+> et tout le code est sur la branche `claude/gracious-hypatia-i9no46`.
+>
+> Premier vrai test sur un téléphone : la balade a bien été détectée (la notification l'annonçait),
+> mais rien n'a été enregistré au retour à la maison. Pistes à vérifier en reprenant :
+> - le trajet en cours n'est gardé qu'en mémoire : si Android arrête ou relance le service pendant la marche
+>   (économie de batterie), il est perdu sans rien dire ;
+> - une balade jugée trop courte (moins de 10 min ou de 300 m de points précis) est jetée sans prévenir ;
+> - sans position précise (±35 m) pendant 6 min, la balade se termine, et peut alors être jugée trop courte.
+>
+> À faire : écrire le trajet en cours sur le téléphone, garder un journal visible dans les réglages,
+> et prévenir par une notification quand une balade est jetée, avec la raison.
+
 Détecte toute seule les balades : une marche de plus de 10 minutes hors de la maison devient une balade avec Koda.
 Le trajet, les km et la durée vont dans les widgets (canal ntfy.sh en clair : dates, km, minutes) et dans l'app web
 `balades/` (trajets chiffrés AES-GCM avec le code des téléphones, sur un canal dont le nom dépend de la clé).
